@@ -1,0 +1,41 @@
+//library lcd (display)
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+LiquidCrystal_I2C lcd (0x27,16,2);
+
+//Library sensor DHT
+#include <Adafruit_Sensor.h>
+#include <DHT.h>
+#define DHTPIN 7
+#define DHTTYPE DHT22
+DHT dht (DHTPIN,DHTTYPE);
+
+void setup(){
+dht.begin();
+lcd.init();
+lcd.backlight();
+
+lcd.setCursor(0,0);
+lcd.print("Suhu : ");
+lcd.setCursor(0,1);
+lcd.print("Kelemb. : ");
+
+}
+
+void loop(){
+float suhu = dht.readTemperature(); 
+float kelembapan = dht.readHumidity();
+
+lcd.setCursor(7,0);
+lcd.print(suhu);
+lcd.setCursor(12,0);
+lcd.print((char)223);
+lcd.setCursor(13,0);
+lcd.print("C");
+
+lcd.setCursor(9,1);
+lcd.print(kelembapan);
+lcd.setCursor(14,1);
+lcd.print("%");
+
+}
